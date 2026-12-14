@@ -3948,7 +3948,18 @@
       "disable": "비활성화",
       "empty": "등록된 소스가 없습니다.",
       "add": "소스 추가",
-      "uri": "URL / 저장소"
+      "uri": "URL / 저장소",
+      "lastSync": "마지막 동기화",
+      "never": "동기화 기록 없음",
+      "syncNow": "지금 동기화",
+      "syncing": "동기화 중…",
+      "syncDone": "동기화 완료: 가져옴 {imported}, 거부 {rejected}",
+      "schedule": "일정",
+      "scheduleTitle": "동기화 일정 — {name}",
+      "scheduleHint": "간격 0은 자동 수집을 끕니다. http·taxii·file 소스만 가져올 수 있습니다.",
+      "scheduleSaved": "동기화 일정을 저장했습니다",
+      "format": "콘텐츠 형식",
+      "intervalHours": "간격(시간)"
     },
     "imports": {
       "rule": "규칙",

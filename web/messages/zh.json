@@ -3948,7 +3948,18 @@
       "disable": "禁用",
       "empty": "尚未登记情报源。",
       "add": "添加情报源",
-      "uri": "URL / 仓库"
+      "uri": "URL / 仓库",
+      "lastSync": "最后同步",
+      "never": "从未同步",
+      "syncNow": "立即同步",
+      "syncing": "同步中…",
+      "syncDone": "同步完成：导入 {imported}，拒绝 {rejected}",
+      "schedule": "计划",
+      "scheduleTitle": "同步计划 — {name}",
+      "scheduleHint": "间隔为 0 表示关闭自动拉取；仅 http、taxii、file 源支持拉取。",
+      "scheduleSaved": "同步计划已保存",
+      "format": "内容格式",
+      "intervalHours": "间隔（小时）"
     },
     "imports": {
       "rule": "规则",

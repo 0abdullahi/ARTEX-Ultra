@@ -3948,7 +3948,18 @@
       "disable": "Disable",
       "empty": "No sources registered yet.",
       "add": "Add source",
-      "uri": "URL / repository"
+      "uri": "URL / repository",
+      "lastSync": "Last sync",
+      "never": "Never synced",
+      "syncNow": "Sync now",
+      "syncing": "Syncing…",
+      "syncDone": "Sync finished: {imported} imported, {rejected} rejected",
+      "schedule": "Schedule",
+      "scheduleTitle": "Sync schedule — {name}",
+      "scheduleHint": "Interval 0 disables automatic pulls. Only http, taxii and file sources can be pulled.",
+      "scheduleSaved": "Sync schedule saved",
+      "format": "Content format",
+      "intervalHours": "Interval (hours)"
     },
     "imports": {
       "rule": "Rule",

@@ -3948,7 +3948,18 @@
       "disable": "Desactivar",
       "empty": "Aún no hay fuentes registradas.",
       "add": "Añadir fuente",
-      "uri": "URL / repositorio"
+      "uri": "URL / repositorio",
+      "lastSync": "Última sincronización",
+      "never": "Nunca sincronizada",
+      "syncNow": "Sincronizar ahora",
+      "syncing": "Sincronizando…",
+      "syncDone": "Sincronización completada: {imported} importados, {rejected} rechazados",
+      "schedule": "Programar",
+      "scheduleTitle": "Programación de sincronización — {name}",
+      "scheduleHint": "Un intervalo de 0 desactiva la descarga automática. Solo las fuentes http, taxii y file se pueden descargar.",
+      "scheduleSaved": "Programación guardada",
+      "format": "Formato del contenido",
+      "intervalHours": "Intervalo (horas)"
     },
     "imports": {
       "rule": "Regla",

@@ -3948,7 +3948,18 @@
       "disable": "無効化",
       "empty": "登録済みのソースはありません。",
       "add": "ソースを追加",
-      "uri": "URL / リポジトリ"
+      "uri": "URL / リポジトリ",
+      "lastSync": "最終同期",
+      "never": "未同期",
+      "syncNow": "今すぐ同期",
+      "syncing": "同期中…",
+      "syncDone": "同期完了: 取り込み {imported}、拒否 {rejected}",
+      "schedule": "スケジュール",
+      "scheduleTitle": "同期スケジュール — {name}",
+      "scheduleHint": "間隔 0 は自動取得を無効にします。取得できるのは http・taxii・file ソースのみです。",
+      "scheduleSaved": "同期スケジュールを保存しました",
+      "format": "コンテンツ形式",
+      "intervalHours": "間隔（時間）"
     },
     "imports": {
       "rule": "ルール",

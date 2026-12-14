@@ -1621,13 +1621,18 @@ export interface InterceptExecution {
 export interface SecuritySource {
   id: number;
   name: string;
-  source_type: "git" | "http" | "file" | "manual";
+  source_type: "git" | "http" | "file" | "manual" | "taxii";
   source_uri: string;
   license: string;
   license_url: string;
   trust_level: "unverified" | "community" | "verified" | "internal";
   enabled: boolean;
   notes: string;
+  default_format: "auto" | "sigma" | "yara" | "suricata" | "stix";
+  sync_interval_seconds: number;
+  last_synced_at: string | null;
+  last_sync_status: "" | "succeeded" | "failed" | "partial";
+  last_sync_error: string;
   created_at: string;
   updated_at: string;
 }
@@ -1642,6 +1647,7 @@ export interface SourceSyncRun {
   rejected: number;
   error: string;
   actor: string;
+  trigger: "manual" | "schedule";
 }
 
 export type RuleStatus = "draft" | "quarantined" | "validated" | "approved" | "active" | "disabled" | "revoked";
