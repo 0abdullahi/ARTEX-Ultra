@@ -185,7 +185,7 @@ cd ARTEX
 
 脚本先可选 `git pull` 拉取最新代码，再让你选 **① Docker 更新** 或 **② 本地编译更新**（与 `install.sh` 对应）：
 
-- **① Docker**：可指定目标镜像 tag（回车沿用 `.env` 的 `ARTEX_TAG`，缺省 `latest`）→ `docker compose pull` → `docker compose up -d`（换新镜像重启即自动迁移）。
+- **① Docker**：必须先在 `.env` 中显式设置经过审核的 `ARTEX_IMAGE`（建议使用 digest 固定）。ARTEX Ultra 尚未发布自己的容器镜像，Compose 不会默认拉取相关的 `jiwoochris/artex-global` 项目镜像。
 - **② 本地**：重建前端静态产物 → 重新编译 `./artex`（完成后重启进程生效）。
 
 ### 方式三：Docker Compose（手动）
@@ -193,7 +193,7 @@ cd ARTEX
 ```bash
 cd ARTEX
 git pull                       # 更新 compose / 脚本（可选）
-# 指定版本：在 .env 设 ARTEX_TAG=v0.2.0；不设则用 latest
+# ARTEX Ultra 发布并审核自己的镜像后，在 .env 显式设置 ARTEX_IMAGE=<image>@sha256:<digest>
 docker compose pull artex
 docker compose up -d artex     # 换新镜像重启 → 自动迁移 schema
 docker image prune -f          # 清理旧镜像（可选）

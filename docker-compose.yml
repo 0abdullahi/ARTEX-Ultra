@@ -15,9 +15,9 @@ services:
     restart: unless-stopped
 
   artex:
-    # 이 포크가 릴리스 태그(v*)마다 GitHub Container Registry 에 발행하는 이미지입니다
-    # (.github/workflows/release.yml 의 docker 잡). 상류 autumn27/artex 는 Docker Hub 에서 내려갔습니다.
-    image: ghcr.io/jiwoochris/artex-global:${ARTEX_TAG:-latest}
+    # Do not silently run the related artex-global project image. Ultra must publish
+    # its own image before this value is set; require an explicit, preferably digest-pinned ref.
+    image: ${ARTEX_IMAGE:?Set ARTEX_IMAGE to a reviewed ARTEX Ultra image reference}
     depends_on:
       postgres:
         condition: service_healthy

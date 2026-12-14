@@ -189,28 +189,21 @@ The original (Chinese UI) screens are available in [`README.zh.md`](README.zh.md
 
 ---
 
-## Quick start (Docker Compose)
+## Installation status
 
 > **Prerequisites:** Docker and Docker Compose. The database is **PostgreSQL**, brought up by compose. Exploration requires an **LLM** (`ANTHROPIC_API_KEY` or `OPENAI_API_KEY`; can also be set in the UI).
 
-> **Image:** the `artex` service in `docker-compose.yml` pulls `ghcr.io/jiwoochris/artex-global`, the image published by the global edition this repository was forked from. Ultra has not yet published its own `v*` releases, so the container image and the in-app self-update check still resolve to that upstream namespace; both move to `markmini1234/ARTEX-Ultra` once Ultra cuts its first release. The default tag is `latest`; set `ARTEX_TAG` in `.env` to pin a specific release. The original `autumn27/artex` image has been taken down from Docker Hub and is no longer used.
+> **Image:** this repository has not published an ARTEX Ultra container image yet. The related `jiwoochris/artex-global` image is a different project and is not used as an implicit fallback. The Compose file requires an explicit `ARTEX_IMAGE` reference; use a reviewed Ultra image, preferably pinned by digest, when one is available. Until then, build from this checkout using the source instructions below.
 
-```bash
-git clone https://github.com/markmini1234/ARTEX-Ultra.git
-cd ARTEX-Ultra
-cp .env.example .env          # set POSTGRES_PASSWORD; ANTHROPIC_API_KEY is optional
-docker compose up -d          # brings up the artex image + postgres together
-# → open http://localhost:8787 (on first visit, set the admin password at /setup)
-#   /setup asks for the setup token printed in the startup log: docker compose logs artex | grep -F '[auth]'
-```
+Use the source build instructions below. The Docker Compose file intentionally refuses to start without an explicit `ARTEX_IMAGE`, because this repository has not published its own image.
 
-The image bundles common tools (ripgrep, curl, vim, npm, nmap, and more), and when brought up with compose, `./skills` and `./data` are bind-mounted to the host and survive container recreation.
+When a reviewed Ultra image is available, Compose bind-mounts `./skills` and `./data` from the host.
 
 ### Other installation methods
 
-Upstream provides several methods: an install script (`./install.sh`), precompiled binaries (Releases), and a single-binary build from source. The commands and full procedure are collected in the "安装" (Installation) section of [`README.zh.md`](README.zh.md#安装) (in Chinese); the essentials are reproduced below.
+The source install script (`./install.sh`) offers a local compile path. Its Docker path requires an explicit reviewed image reference. Precompiled binaries should be downloaded only from an ARTEX Ultra release after verifying its provenance; the essentials for a local source build are reproduced below.
 
-- **Install script:** running `./install.sh` detects/installs Docker and then lets you choose "① all-in-Docker" or "② local compile and run." "① all-in-Docker" pulls and starts the same image as the quick start above (`ghcr.io/jiwoochris/artex-global`), while "② local compile and run" builds it yourself the same way as the **single-binary build from source** below.
+- **Install script:** running `./install.sh` offers "① all-in-Docker" or "② local compile and run." The Docker option stops unless `.env` names an explicit `ARTEX_IMAGE`; the local option builds this checkout from source.
 - **Single-binary build from source:**
 
   ```bash

@@ -86,28 +86,25 @@ Las pantallas originales (interfaz en chino) están disponibles en [`README.zh.m
 
 ---
 
-## Inicio rápido (Docker Compose)
+## Estado de instalación
 
 > **Requisitos previos:** Docker y Docker Compose. La base de datos es **PostgreSQL**, levantada por compose. La exploración requiere un **LLM** (`ANTHROPIC_API_KEY` u `OPENAI_API_KEY`; también se puede configurar en la interfaz).
 
-> **Imagen:** el servicio `artex` de `docker-compose.yml` descarga `ghcr.io/jiwoochris/artex-global`, la imagen de la edición global que este repositorio publica en GitHub Container Registry con cada etiqueta de versión (`v*`). La etiqueta predeterminada es `latest` (la versión más reciente); fije `ARTEX_TAG` en `.env` para anclar una versión concreta. La imagen original `autumn27/artex` se ha retirado de Docker Hub y ya no se utiliza.
+> **Imagen:** este repositorio aún no ha publicado una imagen de ARTEX Ultra. La imagen relacionada `jiwoochris/artex-global` pertenece a otro proyecto y no se usa como alternativa automática. Compose exige una referencia explícita `ARTEX_IMAGE`; cuando haya una imagen Ultra revisada, fíjela preferiblemente por digest. Hasta entonces, use las instrucciones de compilación desde el código fuente.
 
 ```bash
-git clone https://github.com/jiwoochris/artex-global.git
-cd artex-global
-cp .env.example .env          # set POSTGRES_PASSWORD; ANTHROPIC_API_KEY is optional
-docker compose up -d          # brings up the artex image + postgres together
-# → open http://localhost:8787 (on first visit, set the admin password at /setup)
-#   /setup asks for the setup token printed in the startup log: docker compose logs artex | grep -F '[auth]'
+git clone https://github.com/markmini1234/ARTEX-Ultra.git
+cd ARTEX-Ultra
+# La imagen Docker aún no está publicada. Use las instrucciones de compilación siguientes.
 ```
 
-La imagen incluye herramientas habituales (ripgrep, curl, vim, npm, nmap y más), y cuando se levanta con compose, `./skills` y `./data` se montan (bind-mount) en el host y sobreviven a la recreación del contenedor.
+Cuando haya una imagen Ultra revisada, Compose montará `./skills` y `./data` desde el host.
 
 ### Otros métodos de instalación
 
-El proyecto original ofrece varios métodos: un script de instalación (`./install.sh`), binarios precompilados (Releases) y una compilación de binario único desde el código fuente. Los comandos y el procedimiento completo están reunidos en la sección "安装" (Instalación) de [`README.zh.md`](README.zh.md#安装) (en chino); lo esencial se reproduce a continuación.
+El script de instalación del código fuente (`./install.sh`) ofrece una compilación local. La opción Docker requiere una referencia explícita y revisada en `ARTEX_IMAGE`. Descargue binarios precompilados solo de una versión de ARTEX Ultra cuya procedencia haya comprobado.
 
-- **Script de instalación:** ejecutar `./install.sh` detecta/instala Docker y luego le permite elegir "① todo en Docker" o "② compilar y ejecutar localmente". "① todo en Docker" descarga y arranca la misma imagen que el inicio rápido de arriba (`ghcr.io/jiwoochris/artex-global`), mientras que "② compilar y ejecutar localmente" la construye usted mismo de la misma manera que la **compilación de binario único desde el código fuente** descrita abajo.
+- **Script de instalación:** `./install.sh` ofrece "① todo en Docker" o "② compilar y ejecutar localmente". La opción Docker se detiene si `.env` no contiene una referencia `ARTEX_IMAGE` revisada; la opción local compila este checkout.
 - **Compilación de binario único desde el código fuente:**
 
   ```bash

@@ -10,28 +10,19 @@ die(){  printf '\033[31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
 ask(){  local p="$1" d="${2:-}" a; read -rp "$p${d:+ [$d]}: " a; echo "${a:-$d}"; }
 rand(){ head -c 18 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 24; }
 
-# ── docker 환경 감지 / 자동 설치 ──────────────────
+# ── Docker 환경 확인 ─────────────────────────────
 ensure_docker(){
   if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
     ok "docker 와 docker compose 를 확인했습니다"; return
   fi
-  warn "docker / docker compose 를 찾을 수 없습니다"
-  case "$(uname -s)" in
-    Linux)
-      if [ "$(ask 'Docker 를 자동으로 설치할까요? (y/n)' y)" = y ]; then
-        curl -fsSL https://get.docker.com | sh
-        sudo usermod -aG docker "$USER" || true
-        ok "Docker 설치를 완료했습니다 (사용자 그룹 변경은 다시 로그인해야 sudo 없이 적용됩니다)"
-      else
-        die "docker 를 직접 설치한 뒤 다시 실행해 주세요"
-      fi ;;
-    Darwin) die "macOS 에서는 Docker Desktop 을 설치해 주세요: https://www.docker.com/products/docker-desktop/" ;;
-    *)      die "docker 를 직접 설치한 뒤 다시 실행해 주세요" ;;
-  esac
+  die "docker / docker compose 를 찾을 수 없습니다. 공식 배포 경로로 직접 설치한 뒤 다시 실행해 주세요"
 }
 
 # ── ① 전부 Docker ──────────────────────────────
 install_docker(){
+  if [ -z "${ARTEX_IMAGE:-}" ] && { [ ! -f .env ] || ! grep -q '^ARTEX_IMAGE=.' .env; }; then
+    die "ARTEX Ultra 자체 Docker 이미지가 아직 설정되지 않았습니다. .env 에 검토한 ARTEX_IMAGE 를 지정하거나 설치 메뉴에서 2) 로컬 컴파일을 선택하세요"
+  fi
   ensure_docker
   if [ ! -f .env ]; then
     cp .env.example .env 2>/dev/null || true
@@ -46,9 +37,11 @@ install_docker(){
     info "이미 있는 .env 파일을 그대로 사용합니다"
   fi
   info "이미지를 받아 기동합니다…"
-  docker compose pull || true
+  if ! docker compose pull; then
+    die "이미지 pull 에 실패했습니다. 캐시에 남은 이미지를 사용하지 않도록 기동을 중단합니다"
+  fi
   if ! docker compose up -d; then
-    warn "이미지 ghcr.io/jiwoochris/artex-global 를 받거나 기동하지 못했습니다(.env 의 ARTEX_TAG 가 발행된 태그인지, 네트워크가 되는지 확인하세요)"
+    warn "ARTEX_IMAGE 로 지정한 이미지를 받거나 기동하지 못했습니다. 이미지 출처와 digest 를 확인하세요"
     warn "이 스크립트를 다시 실행해 \"2) 로컬 실행 (go 컴파일)\" 을 고르거나, README \"소스에서 단일 바이너리 컴파일\" 경로로 빌드할 수도 있습니다"
     die "Docker Compose(전부 Docker) 기동에 실패했습니다"
   fi

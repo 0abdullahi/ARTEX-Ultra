@@ -86,28 +86,25 @@ ARTEX は、**自分が所有する標的、または明示的な書面による
 
 ---
 
-## クイックスタート（Docker Compose）
+## インストール状況
 
 > **前提条件:** Docker と Docker Compose。データベースは **PostgreSQL** で、compose が立ち上げます。探索には **LLM**（`ANTHROPIC_API_KEY` または `OPENAI_API_KEY`。UI でも設定できます）が必要です。
 
-> **イメージ:** `docker-compose.yml` の `artex` サービスは `ghcr.io/jiwoochris/artex-global` を取得します。これは、このリポジトリがリリースタグ（`v*`）ごとに GitHub Container Registry に公開するグローバル版のイメージです。デフォルトのタグは `latest`（最新リリース）です。特定のリリースに固定するには `.env` で `ARTEX_TAG` を設定してください。上流のオリジナルイメージ `autumn27/artex` は Docker Hub から取り下げられており、もう使われていません。
+> **イメージ:** このリポジトリは ARTEX Ultra のコンテナイメージをまだ公開していません。関連プロジェクトの `jiwoochris/artex-global` は別プロジェクトであり、自動的な代替としては使いません。Compose は明示的な `ARTEX_IMAGE` を要求します。レビュー済みの Ultra イメージが公開されたら、できれば digest で固定してください。それまでは以下のソースビルド手順を使用してください。
 
 ```bash
-git clone https://github.com/jiwoochris/artex-global.git
-cd artex-global
-cp .env.example .env          # set POSTGRES_PASSWORD; ANTHROPIC_API_KEY is optional
-docker compose up -d          # brings up the artex image + postgres together
-# → open http://localhost:8787 (on first visit, set the admin password at /setup)
-#   /setup asks for the setup token printed in the startup log: docker compose logs artex | grep -F '[auth]'
+git clone https://github.com/markmini1234/ARTEX-Ultra.git
+cd ARTEX-Ultra
+# Docker イメージはまだありません。以下のソースビルド手順を使ってください。
 ```
 
-イメージには一般的なツール（ripgrep、curl、vim、npm、nmap など）が同梱されており、compose で立ち上げると `./skills` と `./data` がホストに bind-mount され、コンテナを作り直しても残ります。
+レビュー済みの Ultra イメージが公開されると、Compose は `./skills` と `./data` をホストから bind-mount します。
 
 ### その他のインストール方法
 
-上流はいくつかの方法を提供しています。インストールスクリプト（`./install.sh`）、プリコンパイル済みバイナリ（Releases）、ソースからの単一バイナリビルドです。コマンドと手順の全体は [`README.zh.md`](README.zh.md#安装) の「安装」（インストール）の節（中国語）にまとめてありますが、要点を以下に再掲します。
+ソースのインストールスクリプト（`./install.sh`）はローカルビルドに対応します。Docker の選択肢には、レビュー済みの `ARTEX_IMAGE` が必要です。プリコンパイル済みバイナリは、ARTEX Ultra のリリースで出所を確認してから使用してください。
 
-- **インストールスクリプト:** `./install.sh` を実行すると Docker を検出／インストールし、続いて「① すべて Docker で」または「② ローカルでコンパイルして実行」を選べます。「① すべて Docker で」は上記のクイックスタートと同じイメージ（`ghcr.io/jiwoochris/artex-global`）を取得して起動します。一方「② ローカルでコンパイルして実行」は、下記の **ソースからの単一バイナリビルド** と同じやり方で自分でビルドします。
+- **インストールスクリプト:** `./install.sh` は「① すべて Docker で」または「② ローカルでコンパイルして実行」を選べます。`.env` に明示的な `ARTEX_IMAGE` がなければ Docker は停止し、ローカルの選択肢はこのチェックアウトをビルドします。
 - **ソースからの単一バイナリビルド:**
 
   ```bash
